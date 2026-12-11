@@ -1,5 +1,5 @@
 export function actualizarPantalla(tiempoFormateado){
-   const tiempoPantalla = document.querySelector("#pantalla-tiempo");
+   const tiempoPantalla = document.querySelector<HTMLElement>("#pantalla-tiempo");
    tiempoPantalla.textContent = tiempoFormateado; 
 
 }
