@@ -9,3 +9,5 @@ import { iniciarTemporizador } from './temporizadorts/index.ts';
 iniciarTemporizador();
 import { iniciarGenerador } from './generadorts/index.ts';
 iniciarGenerador();
+import { iniciarContadorPalabras } from './contador-palabrasts/index.ts';
+iniciarContadorPalabras();
