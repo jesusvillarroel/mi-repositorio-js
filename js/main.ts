@@ -11,3 +11,5 @@ import { iniciarGenerador } from './generadorts/index.ts';
 iniciarGenerador();
 import { iniciarContadorPalabras } from './contador-palabrasts/index.ts';
 iniciarContadorPalabras();
+import { iniciarTareas } from './tareasts/index.ts';
+iniciarTareas();
