@@ -1,11 +1,11 @@
-import { validarDatos, calcularOperacion } from './logic.js';
-import { obtenerValores, mostrarResultado } from './ui.js';
+import { validarDatos, calcularOperacion,type Operador } from './logic.ts';
+import { obtenerValores, mostrarResultado } from './ui.ts';
 
-export function iniciarCalculadora() {
-  const contenedor = document.querySelector('#app-calculadora');
+export function iniciarCalculadora():void {
+  const contenedor = document.querySelector<HTMLElement>('#app-calculadora');
   if (!contenedor) return;
 
-  const botones = contenedor.querySelectorAll('[data-operacion]');
+  const botones = contenedor.querySelectorAll<HTMLButtonElement>('[data-operacion]');
 
   botones.forEach((boton) => {
     boton.addEventListener('click', () => {
@@ -18,7 +18,7 @@ export function iniciarCalculadora() {
             return;
         }
       // 3. Calcular operación (logic.js) -> convertir a Number()
-      const operacion = boton.dataset.operacion;
+      const operacion = boton.dataset.operacion as Operador;
       const resultado = calcularOperacion(Number(num1), Number(num2), operacion);
 
       // 4. Mostrar resultado (ui.js) -> recuerda revisar si devolvió texto (error de división por 0)

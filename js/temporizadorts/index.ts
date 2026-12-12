@@ -1,12 +1,12 @@
-import { formatearTiempo } from './logic.js';
-import { actualizarPantalla , actualizarEstadoBotones} from './ui.js';
+import { formatearTiempo } from './logic.ts';
+import { actualizarPantalla , actualizarEstadoBotones} from './ui.ts';
 
-export function iniciarTemporizador() {
-  const contenedor = document.querySelector('#app-temporizador');
+export function iniciarTemporizador(): void {
+  const contenedor = document.querySelector<HTMLElement>('#app-temporizador');
   if (!contenedor) return;
-  const botones = contenedor.querySelectorAll('[data-accion]');
-  let segundos=0;
-  let intervaloId =null;
+  const botones = contenedor.querySelectorAll<HTMLButtonElement>('[data-accion]');
+  let segundos: number=0;
+  let intervaloId: ReturnType<typeof setInterval> | null = null;
   actualizarEstadoBotones(false);//para pausar este desabilitado al comenzar el temporizador
   
   function iniciar(){
@@ -18,21 +18,25 @@ export function iniciarTemporizador() {
      },1000);
   }  
    function pausar() {
-    clearInterval(intervaloId);
-    intervaloId = null;
-    actualizarEstadoBotones(false);
+    if(intervaloId !==null){
+       clearInterval(intervaloId);
+      intervaloId = null;
+    }
+   actualizarEstadoBotones(false);
   }
 
   function reiniciar() {
+    if(intervaloId !== null){
     clearInterval(intervaloId);
     intervaloId = null;
+    }
     segundos = 0;
     actualizarPantalla(formatearTiempo(0)); // Vuelve a "00:00:00"
     actualizarEstadoBotones(false);
   }    
  // 4. Escuchar los clics y decidir según data-accion
   botones.forEach((boton) => {
-    boton.addEventListener('click', () => {
+    boton.addEventListener('click', ():void => {
       const accion = boton.dataset.accion;
 
       switch (accion) {

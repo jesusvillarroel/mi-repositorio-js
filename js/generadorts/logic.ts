@@ -1,5 +1,5 @@
 // FUNCIÓN 1: Validar los textos antes de convertirlos a número
-export function validarLongitud(valorTexto) {
+export function validarLongitud(valorTexto:string):string | null {
   // 1. Revisamos si alguno llegó vacío (quitando espacios en blanco con .trim())
   if (valorTexto.trim() === '') {
     return 'Campo obligatorio.';
@@ -17,12 +17,12 @@ export function validarLongitud(valorTexto) {
   // 3. Si pasó todas las pruebas, devolvemos null (significa: "cero errores")
   return null;
 }
-export function generarContrasena(longitud) {
-  const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
-  let contrasena = '';
+export function generarContrasena(longitud: number):string {
+  const caracteres: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+  let contrasena: string = '';
   
   for (let i=0; i<longitud;i++){
-    const indiceAleatorio = Math.floor(Math.random() * caracteres.length);
+    const indiceAleatorio: number = Math.floor(Math.random() * caracteres.length);
     contrasena += caracteres[indiceAleatorio];
   }
   return contrasena;

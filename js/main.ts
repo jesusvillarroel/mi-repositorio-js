@@ -1,0 +1,15 @@
+import '/sass/stylesheets/main.scss';
+import './js_ejercicio1.ts';
+import './js_ejercicio2.ts';
+import './js_ejercicio3.ts';
+import './js_ejercicio4.ts';
+import { iniciarCalculadora } from './calculadorats/index.ts';
+iniciarCalculadora();
+import { iniciarTemporizador } from './temporizadorts/index.ts';
+iniciarTemporizador();
+import { iniciarGenerador } from './generadorts/index.ts';
+iniciarGenerador();
+import { iniciarContadorPalabras } from './contador-palabrasts/index.ts';
+iniciarContadorPalabras();
+import { iniciarTareas } from './tareasts/index.ts';
+iniciarTareas();

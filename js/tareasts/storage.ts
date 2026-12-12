@@ -1,9 +1,10 @@
-const STORAGE_KEY ='tareas_app_v1';
+import { type Tarea } from "./logic.ts";
+const STORAGE_KEY: string ='tareas_app_v1';
 //verfificar si hay tareas guardadas
-export function obtenerTareas(){
+export function obtenerTareas():Tarea[]{
    const datos =localStorage.getItem(STORAGE_KEY);
     try{
-       return datos !== null ? JSON.parse(datos) : [];
+       return datos !== null ? (JSON.parse(datos) as Tarea[]) : [];
         
     }catch{
         return [];
@@ -11,6 +12,6 @@ export function obtenerTareas(){
 
 }
 //guardar la tarea por si se cierra por accidente o se recarga la pagina
-export function guardarTareas(tareas) {
+export function guardarTareas(tareas:Tarea[]):void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
 }
